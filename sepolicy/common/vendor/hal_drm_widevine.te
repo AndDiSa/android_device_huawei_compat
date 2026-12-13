@@ -6,6 +6,8 @@ init_daemon_domain(hal_drm_widevine)
 hal_server_domain(hal_drm_widevine, hal_drm)
 
 allow hal_drm_widevine mediacodec:fd use;
+allow hal_drm_widevine hal_codec2_server:fd use;
+allow hal_drm_widevine hal_omx_server:fd use;
 
 
 vndbinder_use(hal_drm_widevine);

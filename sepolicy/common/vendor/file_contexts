@@ -4,7 +4,7 @@
 
 # Standard HIDL/AIDL Services
 /vendor/bin/hw/android\.hardware\.audio\.service\.hisi                     u:object_r:hal_audio_default_exec:s0
-/vendor/bin/hw/android\.hardware\.drm@1\.[12]-service\.widevine            u:object_r:hal_drm_default_exec:s0
+/vendor/bin/hw/android\.hardware\.drm@1\.[12]-service\.widevine            u:object_r:hal_drm_widevine_exec:s0
 /vendor/bin/hw/android\.hardware\.drm@1\.[12]-service\.clearkey            u:object_r:hal_drm_default_exec:s0
 /vendor/bin/hw/android\.hardware\.ir-service\.huawei                       u:object_r:hal_ir_default_exec:s0
 /vendor/bin/hw/android\.hardware\.light-service\.huawei                    u:object_r:hal_light_default_exec:s0
@@ -14,7 +14,7 @@
 /vendor/bin/hw/android\.hardware\.nfc@1\.2-service\.sn100x                 u:object_r:hal_nfc_default_exec:s0
 /vendor/bin/hw/android\.hardware\.nfc@1\.2-service\.st                     u:object_r:hal_nfc_default_exec:s0
 
-/vendor/preavs/bin/hw/android\.hardware\.drm@1\.[12]-service\.widevine     u:object_r:hal_drm_default_exec:s0
+/vendor/preavs/bin/hw/android\.hardware\.drm@1\.[12]-service\.widevine     u:object_r:hal_drm_widevine_exec:s0
 
 /vendor/bin/hw/vendor\.huawei\.hardware\.biometrics\.fingerprint@2\.[12]-service u:object_r:hal_fingerprint_default_exec:s0
 /vendor/bin/hw/vendor\.huawei\.hardware\.dolby\.dms@1\.0-service           u:object_r:hal_audio_default_exec:s0
@@ -155,6 +155,7 @@
 /data/vendor/wifi(/.*)?                                                    u:object_r:wifi_vendor_data_file:s0
 /data/vendor/hisi_file(/.*)?                                               u:object_r:vendor_hisi_data_file:s0
 /data/vendor/cust_conn(/.*)?                                               u:object_r:hi110x_cust_data_file:s0
+/data/vendor/mediadrm(/.*)?                                                u:object_r:mediadrm_vendor_data_file:s0
 
 
 ###########################################
