@@ -21,7 +21,7 @@ allow hal_drm_widevine mediadrm_vendor_data_file:file create_file_perms;
 allow hal_drm_widevine tee:fd use;
 allow hal_drm_widevine tee:unix_stream_socket { connectto };
 
-# Fix ioctl cmd : 0x7401 : TIOCSETD
+# Allow TC_NS_CLIENT ioctls (open/close/send/shrd_mem/load_app/need_load_app/alloc/cancel/login)
 allow hal_drm_widevine tee_device:chr_file ioctl;
-allowxperm hal_drm_widevine teecd_device:chr_file ioctl { 0x7401 0x7402 0x7403 };
+allowxperm hal_drm_widevine teecd_device:chr_file ioctl { 0x7401 0x7402 0x7403 0x7404 0x7409 0x740a 0x740c 0x740d 0x740e };
 
