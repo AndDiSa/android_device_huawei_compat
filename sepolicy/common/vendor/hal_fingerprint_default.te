@@ -30,8 +30,12 @@ allow hal_fingerprint_default vendor_kernel_log_file:file { create open read wri
 #allow hal_fingerprint_default hal_power_service:service_manager find;
 binder_call(hal_fingerprint_default, hal_power_default)
 
-# Allow fingerprint to read its temp log file
-allow hal_fingerprint_default vendor_data_file:file { read open };
+# Allow fingerprint to read battery temperature and manage its vendor data dir
+allow hal_fingerprint_default sysfs_power:dir search;
+allow hal_fingerprint_default sysfs_power:file r_file_perms;
+allow hal_fingerprint_default sysfs_power:lnk_file read;
+allow hal_fingerprint_default vendor_data_file:dir { search write add_name remove_name };
+allow hal_fingerprint_default vendor_data_file:file create_file_perms;
 
 # Legally grant the fingerprint HAL access to the Power HAL
 #typeattribute hal_fingerprint_default hal_power_client;
