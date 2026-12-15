@@ -62,6 +62,7 @@ allow hal_camera_default hiaiserver:fd { use };
 # ==========================================
 get_prop(hal_camera_default, vendor_hw_camera_prop) 
 set_prop(hal_camera_default, vendor_hw_camera_prop) 
+get_prop(cameraserver, vendor_hw_camera_prop)
 get_prop(hal_camera_default, vendor_fingerprint_prop) 
 
 get_prop(hal_camera_default, vendor_camera_prop)
