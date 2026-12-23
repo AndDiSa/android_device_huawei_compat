@@ -9,7 +9,6 @@ hidl_interface {
         "IHWVibrator.hal",
     ],
     interfaces: [
-        "android.hardware.vibrator@1.0",
         "android.hidl.base@1.0",
     ],
     gen_java: true,

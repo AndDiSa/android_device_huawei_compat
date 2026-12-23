@@ -1,58 +1,37 @@
-/*
- * Copyright (C) 2023 The LineageOS Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// SPDX-FileCopyrightText: 2023-2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
 
 #define LOG_TAG "DisplayColorCalibration"
+
+#include "DisplayColorCalibration.h"
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 
-#include <fstream>
+using ::android::base::ReadFileToString;
+using ::android::base::Split;
+using ::android::base::Trim;
+using ::android::base::WriteStringToFile;
 
-#include "DisplayColorCalibration.h"
+namespace aidl::vendor::lineage::livedisplay {
 
-using android::base::ReadFileToString;
-using android::base::Split;
-using android::base::Trim;
-using android::base::WriteStringToFile;
-
-namespace vendor {
-namespace lineage {
-namespace livedisplay {
-namespace V2_0 {
-namespace huawei {
-
-static constexpr const char* kColorPath = "/sys/devices/virtual/graphics/fb0/lcd_color_temperature";
-
-bool DisplayColorCalibration::isSupported() {
-    std::fstream rgb(kColorPath, rgb.in | rgb.out);
-    return rgb.good();
+namespace {
+constexpr const char* kColorPath = "/sys/devices/virtual/graphics/fb0/lcd_color_temperature";
 }
 
-Return<int32_t> DisplayColorCalibration::getMaxValue() {
-    return 32768;
+ndk::ScopedAStatus DisplayColorCalibration::getMaxValue(int32_t* _aidl_return) {
+    *_aidl_return = 32768;
+    return ndk::ScopedAStatus::ok();
 }
 
-Return<int32_t> DisplayColorCalibration::getMinValue() {
-    return 1;
+ndk::ScopedAStatus DisplayColorCalibration::getMinValue(int32_t* _aidl_return) {
+    *_aidl_return = 1;
+    return ndk::ScopedAStatus::ok();
 }
 
-Return<void> DisplayColorCalibration::getCalibration(getCalibration_cb _hidl_cb) {
+ndk::ScopedAStatus DisplayColorCalibration::getCalibration(std::vector<int32_t>* _aidl_return) {
     std::string tmp;
-
     std::lock_guard<std::mutex> lock(mCachedColorsMutex);
     if (ReadFileToString(kColorPath, &tmp)) {
         std::vector<std::string> values = Split(Trim(tmp), ",");
@@ -65,31 +44,33 @@ Return<void> DisplayColorCalibration::getCalibration(getCalibration_cb _hidl_cb)
         LOG(ERROR) << "Failed to read color calibration file.";
     }
 
-    _hidl_cb(mCachedColors);
-    return Void();
+    *_aidl_return = mCachedColors;
+    return ndk::ScopedAStatus::ok();
 }
 
-Return<bool> DisplayColorCalibration::setCalibration(const hidl_vec<int32_t>& rgb) {
-    std::string contents;
+ndk::ScopedAStatus DisplayColorCalibration::setCalibration(const std::vector<int32_t>& rgb) {
+    if (rgb.size() != 3) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    }
 
+    std::string contents;
     std::lock_guard<std::mutex> lock(mCachedColorsMutex);
     for (size_t i = 0; i < rgb.size(); ++i) {
         contents += std::to_string(rgb[i]);
-
         if (i < rgb.size() - 1) {
             contents += ",0,0,0,";
         }
     }
 
-    mCachedColors[0] = rgb[0];  // R
-    mCachedColors[1] = rgb[1];  // G
-    mCachedColors[2] = rgb[2];  // B
+    mCachedColors[0] = rgb[0];
+    mCachedColors[1] = rgb[1];
+    mCachedColors[2] = rgb[2];
 
-    return WriteStringToFile(Trim(contents), kColorPath, true);
+    if (!WriteStringToFile(Trim(contents), kColorPath, true)) {
+        LOG(ERROR) << "Failed to write color calibration file.";
+        return ndk::ScopedAStatus::fromExceptionCode(EX_SERVICE_SPECIFIC);
+    }
+    return ndk::ScopedAStatus::ok();
 }
 
-}  // namespace huawei
-}  // namespace V2_0
-}  // namespace livedisplay
-}  // namespace lineage
-}  // namespace vendor
+}  // namespace aidl::vendor::lineage::livedisplay

@@ -1,0 +1,20 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "android.hardware.vibrator-service.huawei",
+    relative_install_path: "hw",
+    vendor: true,
+    init_rc: ["android.hardware.vibrator-service.huawei.rc"],
+    vintf_fragments: ["android.hardware.vibrator-service.huawei.xml"],
+    srcs: [
+        "Vibrator.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.vibrator-V1-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+    ],
+}

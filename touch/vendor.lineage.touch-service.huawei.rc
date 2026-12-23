@@ -1,0 +1,7 @@
+on boot
+    chown system system /sys/touchscreen/touch_glove
+
+service vendor.touch-hal.huawei /vendor/bin/hw/vendor.lineage.touch-service.huawei
+    class hal
+    user system
+    group system input

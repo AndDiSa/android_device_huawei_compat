@@ -1,14 +1,10 @@
-/*
- * Copyright (C) 2025 The LineageOS Project
- *
- * SPDX-License-Identifier: Apache-2.0
- */
+// SPDX-FileCopyrightText: 2025-2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
 
 cc_binary {
-    name: "vendor.lineage.touch@1.0-service.huawei",
-    init_rc: ["vendor.lineage.touch@1.0-service.huawei.rc"],
-    vintf_fragments: ["vendor.lineage.touch@1.0-service.huawei.xml"],
-    defaults: ["hidl_defaults"],
+    name: "vendor.lineage.touch-service.huawei",
+    init_rc: ["vendor.lineage.touch-service.huawei.rc"],
+    vintf_fragments: ["vendor.lineage.touch-service.huawei.xml"],
     relative_install_path: "hw",
     vendor: true,
     srcs: [
@@ -17,8 +13,7 @@ cc_binary {
     ],
     shared_libs: [
         "libbase",
-        "libhidlbase",
-        "libutils",
-        "vendor.lineage.touch@1.0",
+        "libbinder_ndk",
+        "vendor.lineage.touch-V1-ndk",
     ],
 }

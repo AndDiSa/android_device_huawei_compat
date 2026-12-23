@@ -1,47 +1,26 @@
-/*
- * Copyright (C) 2023 The LineageOS Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// SPDX-FileCopyrightText: 2023-2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
 
-#define LOG_TAG "vendor.lineage.livedisplay@2.1-service.huawei"
-
-#include <android-base/logging.h>
-#include <binder/ProcessState.h>
-#include <hidl/HidlTransportSupport.h>
+#define LOG_TAG "vendor.lineage.livedisplay-service.huawei"
 
 #include "DisplayColorCalibration.h"
 
-using android::hardware::configureRpcThreadpool;
-using android::hardware::joinRpcThreadpool;
+#include <android-base/logging.h>
+#include <android/binder_manager.h>
+#include <android/binder_process.h>
 
-using ::vendor::lineage::livedisplay::V2_0::IDisplayColorCalibration;
-using ::vendor::lineage::livedisplay::V2_0::huawei::DisplayColorCalibration;
+using aidl::vendor::lineage::livedisplay::DisplayColorCalibration;
 
 int main() {
-    android::sp<IDisplayColorCalibration> dcc = new DisplayColorCalibration();
+    ABinderProcess_setThreadPoolMaxThreadCount(0);
+    std::shared_ptr<DisplayColorCalibration> dcc =
+            ndk::SharedRefBase::make<DisplayColorCalibration>();
 
-    configureRpcThreadpool(1, true /*callerWillJoin*/);
+    const std::string instance = std::string() + DisplayColorCalibration::descriptor + "/default";
+    binder_status_t status =
+            AServiceManager_addService(dcc->asBinder().get(), instance.c_str());
+    CHECK_EQ(status, STATUS_OK);
 
-    if (dcc->registerAsService() != android::OK) {
-        LOG(ERROR) << "Cannot register display color calibration HAL service.";
-        return 1;
-    }
-
-    LOG(INFO) << "LiveDisplay HAL service is ready.";
-
-    joinRpcThreadpool();
-
-    LOG(ERROR) << "LiveDisplay HAL service failed to join thread pool.";
-    return 1;
+    ABinderProcess_joinThreadPool();
+    return EXIT_FAILURE;
 }

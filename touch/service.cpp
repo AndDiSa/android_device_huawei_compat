@@ -1,53 +1,25 @@
-/*
- * Copyright (C) 2025 The LineageOS Project
- *
- * SPDX-License-Identifier: Apache-2.0
- */
+// SPDX-FileCopyrightText: 2025-2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
 
-#define LOG_TAG "vendor.lineage.touch@1.0-service.huawei"
-
-#include <android-base/logging.h>
-#include <hidl/HidlTransportSupport.h>
+#define LOG_TAG "vendor.lineage.touch-service.huawei"
 
 #include "GloveMode.h"
 
-using ::android::OK;
-using ::android::sp;
-using android::status_t;
-using android::hardware::configureRpcThreadpool;
-using android::hardware::joinRpcThreadpool;
+#include <android-base/logging.h>
+#include <android/binder_manager.h>
+#include <android/binder_process.h>
 
-using ::vendor::lineage::touch::V1_0::IGloveMode;
-using ::vendor::lineage::touch::V1_0::implementation::GloveMode;
+using aidl::vendor::lineage::touch::GloveMode;
 
 int main() {
-    sp<IGloveMode> gloveMode = new GloveMode();
-    status_t status;
-    
-    LOG(INFO) << "Touch HAL service is starting.";
-    
-    if (gloveMode == nullptr) {
-        LOG(ERROR) << "Can not create an instance of Touch HAL GloveMode Iface, exiting.";
-        goto shutdown;
-    }
+    ABinderProcess_setThreadPoolMaxThreadCount(0);
+    std::shared_ptr<GloveMode> gloveMode = ndk::SharedRefBase::make<GloveMode>();
 
-    configureRpcThreadpool(1, true /*callerWillJoin*/);
-    
-    status = gloveMode->registerAsService();
+    const std::string instance = std::string() + GloveMode::descriptor + "/default";
+    binder_status_t status =
+            AServiceManager_addService(gloveMode->asBinder().get(), instance.c_str());
+    CHECK_EQ(status, STATUS_OK);
 
-    if (status != OK) {
-        LOG(ERROR) << "Could not register service for Touch HAL GloveMode Iface (" << status
-                   << ")";
-        goto shutdown;
-    }
-    
-    LOG(INFO) << "Touchscreen HAL service ready.";
-
-    joinRpcThreadpool();
-    // Should not pass this line
-
-shutdown:
-    // In normal operation, we don't expect the thread pool to shutdown
-    LOG(ERROR) << "Touch HAL service is shutting down.";
-    return 1;
+    ABinderProcess_joinThreadPool();
+    return EXIT_FAILURE;
 }

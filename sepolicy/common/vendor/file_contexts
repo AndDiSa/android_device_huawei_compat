@@ -9,7 +9,9 @@
 /vendor/bin/hw/android\.hardware\.drm@1\.[12]-service\.clearkey            u:object_r:hal_drm_default_exec:s0
 /vendor/bin/hw/android\.hardware\.ir-service\.huawei                       u:object_r:hal_ir_default_exec:s0
 /vendor/bin/hw/android\.hardware\.light-service\.huawei                    u:object_r:hal_light_default_exec:s0
+/vendor/bin/hw/android\.hardware\.memtrack-service\.huawei                 u:object_r:hal_memtrack_default_exec:s0
 /vendor/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr          u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/android\.hardware\.vibrator-service\.huawei                 u:object_r:hal_vibrator_default_exec:s0
 /vendor/bin/hw/android\.hardware\.secure_element@1\.0-service\.hisi        u:object_r:hal_secure_element_default_exec:s0
 /vendor/bin/hw/android\.hardware\.authsecret@1\.0-service                  u:object_r:hal_authsecret_default_exec:s0
 /vendor/bin/hw/android\.hardware\.nfc@1\.2-service\.sn100x                 u:object_r:hal_nfc_default_exec:s0
@@ -33,8 +35,8 @@
 /vendor/bin/hw/vendor\.huawei\.hardware\.iawareperf@1\.0-service           u:object_r:hal_iawareperf_default_exec:s0
 /vendor/bin/hw/vendor\.huawei\.hardware\.perfgenius@[12]\.0-service        u:object_r:hal_perfgenius_default_exec:s0
 
-/vendor/bin/hw/vendor\.lineage\.livedisplay@2\.1-service\.huawei           u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
-/vendor/bin/hw/vendor\.lineage\.touch@1\.0-service\.huawei                 u:object_r:hal_lineage_touch_default_exec:s0
+/vendor/bin/hw/vendor\.lineage\.livedisplay-service\.huawei                u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
+/vendor/bin/hw/vendor\.lineage\.touch-service\.huawei                      u:object_r:hal_lineage_touch_default_exec:s0
 
 
 # Custom Huawei/Vendor Daemons

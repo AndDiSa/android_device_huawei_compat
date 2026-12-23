@@ -1,13 +1,16 @@
 /*
- * Copyright (C) 2024 The LineageOS Project
+ * Copyright (C) 2024-2026 The LineageOS Project
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
 package vendor.huawei.hardware.hwvibrator@1.0;
 
-import android.hardware.vibrator@1.0::IVibrator;
-
-interface IHWVibrator extends android.hardware.vibrator@1.0::IVibrator {
+interface IHWVibrator {
+  on(uint32_t timeoutMs) generates (Status vibratorOnRet);
+  off() generates (Status vibratorOffRet);
+  supportsAmplitudeControl() generates (bool supports);
+  setAmplitude(uint8_t amplitude) generates (Status status);
+  perform(Effect effect, EffectStrength strength) generates (Status status, uint32_t lengthMs);
   oneway setHWVibrator(Type type);
 };
