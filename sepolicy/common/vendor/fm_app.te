@@ -1,6 +1,5 @@
 type vendor_fm_hisi_app, domain;
 
-typeattribute vendor_fm_hisi_app coredomain;
 app_domain(vendor_fm_hisi_app)
 
 hal_client_domain(vendor_fm_hisi_app, hal_fm);
