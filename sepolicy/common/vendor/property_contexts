@@ -124,6 +124,7 @@ persist.kirin.media.             u:object_r:vendor_kirin_media_prop:s0
 ro.build.type                    u:object_r:vendor_fingerprint_prop:s0
 ro.runmode                       u:object_r:vendor_fingerprint_prop:s0
 ro.vendor.hisecd.refreshed       u:object_r:vendor_oem_prop:s0
+persist.vendor.hisecd.           u:object_r:vendor_oem_prop:s0
 
 # ==========================================
 # Screen THP
