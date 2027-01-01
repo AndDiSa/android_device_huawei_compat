@@ -17,6 +17,7 @@ namespace aidl::android::hardware::vibrator {
 namespace {
 
 constexpr const char* kTimedOutputEnable = "/sys/class/timed_output/vibrator/enable";
+constexpr const char* kLedsState = "/sys/class/leds/vibrator/state";
 constexpr const char* kLedsDuration = "/sys/class/leds/vibrator/duration";
 constexpr const char* kLedsActivate = "/sys/class/leds/vibrator/activate";
 constexpr const char* kLedsBrightness = "/sys/class/leds/vibrator/brightness";
@@ -30,9 +31,13 @@ bool triggerMs(int32_t timeoutMs) {
         return writeNode(kTimedOutputEnable, std::to_string(timeoutMs));
     }
     if (access(kLedsActivate, W_OK) == 0 && access(kLedsDuration, W_OK) == 0) {
+        if (access(kLedsState, W_OK) == 0) {
+            writeNode(kLedsState, "1");
+        }
         if (timeoutMs <= 0) {
             return writeNode(kLedsActivate, "0");
         }
+        writeNode(kLedsActivate, "0");
         writeNode(kLedsDuration, std::to_string(timeoutMs));
         return writeNode(kLedsActivate, "1");
     }
@@ -78,16 +83,16 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength /*strength*/,
     switch (effect) {
         case Effect::TICK:
         case Effect::TEXTURE_TICK:
-            ms = 12;
+            ms = 25;
             break;
         case Effect::CLICK:
-            ms = 20;
+            ms = 30;
             break;
         case Effect::HEAVY_CLICK:
-            ms = 32;
+            ms = 40;
             break;
         case Effect::DOUBLE_CLICK:
-            ms = 45;
+            ms = 50;
             break;
         default:
             return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
