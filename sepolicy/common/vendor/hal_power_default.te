@@ -26,5 +26,5 @@ set_prop(hal_power_default, vendor_power_prop)
 
 allow hal_power_default sysfs_cpufreq:dir search;
 allow hal_power_default sysfs_devfreq:dir search;
-allow hal_power_default hal_thermal_service:service_manager find;
+hal_client_domain(hal_power_default, hal_thermal)
 
