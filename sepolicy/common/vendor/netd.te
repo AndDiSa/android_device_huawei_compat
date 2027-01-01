@@ -4,3 +4,9 @@
 # Allow netd to talk to the Huawei connectivity daemon
 allow netd hi110x_daemon:fd use;
 allow netd hi110x_daemon:tcp_socket { read write };
+
+# Allow netd to load Huawei hi1102 Wi-Fi firmware when bringing wlan0 up
+typeattribute netd data_between_core_and_vendor_violators;
+allow netd hi110x_cust_data_file:dir search;
+allow netd hi110x_cust_data_file:lnk_file read;
+allow netd same_process_hal_file:file { read open getattr };

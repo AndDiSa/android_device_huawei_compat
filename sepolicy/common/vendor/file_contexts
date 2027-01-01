@@ -235,6 +235,9 @@
 /dev/block/platform/ff3c0000\.ufs/by-name/patch                            u:object_r:metadata_block_device:s0
 /dev/block/platform/ff3c0000\.ufs/by-name/userdata                         u:object_r:userdata_block_device:s0
 
+# ION memory allocator (dropped from platform file_contexts in Android 17)
+/dev/ion                                                                   u:object_r:ion_device:s0
+
 # log devices
 /dev/hwlog_jank                                                            u:object_r:hwlog_device:s0
 /dev/hwlog_dubai                                                           u:object_r:hwlog_device:s0
