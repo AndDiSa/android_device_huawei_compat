@@ -284,6 +284,7 @@
 # 1. The SP-HAL Hack for UI libraries
 /vendor/lib(64)?/libc_secshared\.so                                        u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/gralloc\.hi3660\.so                                    u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/hw/vulkan\.hi3660\.so                                     u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/gralloc\.kirin710\.so                                  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/gralloc\.kirin970\.so                                  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libhiion\.so                                              u:object_r:same_process_hal_file:s0
